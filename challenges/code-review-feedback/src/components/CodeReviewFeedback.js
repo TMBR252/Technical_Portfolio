@@ -11,7 +11,7 @@ const ASPECTS = [
 const createInitialVotes = () =>
   ASPECTS.map(() => ({ upvotes: 0, downvotes: 0 }));
 
-const FeedbackSystem = () => {
+function FeedbackSystem() {
   const [votes, setVotes] = useState(createInitialVotes);
 
   const handleVote = (index, type) => {
@@ -76,6 +76,6 @@ const FeedbackSystem = () => {
       </div>
     </div>
   );
-};
+}
 
 export default FeedbackSystem;
