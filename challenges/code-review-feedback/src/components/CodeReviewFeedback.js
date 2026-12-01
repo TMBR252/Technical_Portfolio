@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./CodeReviewFeedback.css";
 
 const ASPECTS = [
   "Readability",
@@ -25,6 +24,18 @@ function FeedbackSystem() {
 
   return (
     <div className="my-0 mx-auto text-center w-mx-1200">
+      <style>{`
+        @keyframes crf-pop {
+          0%   { transform: scale(1);   opacity: 0.6; }
+          50%  { transform: scale(1.35); opacity: 1; }
+          100% { transform: scale(1);   opacity: 1; }
+        }
+        .crf-count {
+          display: inline-block;
+          animation: crf-pop 300ms ease-out;
+        }
+      `}</style>
+
       <div className="flex wrap justify-content-center mt-30 gap-30">
         {ASPECTS.map((aspect, index) => (
           <div className="pa-10 w-300 card" key={aspect}>
